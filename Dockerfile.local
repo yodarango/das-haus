@@ -1,0 +1,13 @@
+FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+ENV NODE_ENV=production
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+COPY index.js ./
+COPY db/*.js ./db/
+COPY views ./views
+COPY public ./public
+RUN chmod -R a+rX /app
+USER node
+EXPOSE 3000
+CMD ["node", "index.js"]
