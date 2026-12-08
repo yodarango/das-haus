@@ -1,0 +1,27 @@
+services:
+  das-haus:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: das-haus:mac
+    container_name: mac-das-haus
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:13001:3000"
+    environment:
+      NODE_ENV: production
+    labels:
+      com.fruitbasket.dashboard.app: das-haus
+    volumes:
+      - ./db:/app/db
